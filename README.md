@@ -15,9 +15,9 @@ Solo tienes que llenar **un archivo** (`datos.js`) y la página se arma sola.
 
 Abre una conversación nueva con Kiro en cada caso y prueba con estos mensajes: 
 - _"Ayudame a crear mi portafolio. Lee AGENTS.md primero"_. Esto hará que Kiro lea las reglas preconfiguradas y se guiará para hacerlo desde este punto. 
-- _"Quiero llenar mi portafolio"_. Esto activará una _skill_ de Kiro para que el agente te entreviste y puedas llenar el repositorio.
-- _"Quiero personalizar mi portafolio"_. Esto hará que Kiro te entreviste para conocer como te gustaria cambiar el estilo de tu portafolio.
-- _"Revisa mi portafolio"_. Esto activará una _skill_ que comprobará que tu portafolio no tenga errores. 
+- _"Quiero llenar mi portafolio"_ o "_/llenar-portafolio_. Esto activará una _skill_ de Kiro para que el agente te entreviste y puedas llenar el repositorio.
+- _"Quiero personalizar mi portafolio"_ o "_/personalizar-portafolio_. Esto hará que Kiro te entreviste para conocer como te gustaria cambiar el estilo de tu portafolio.
+- _"Revisa mi portafolio"_ o _"/revisar-portafolio"_. Esto activará una _skill_ que comprobará que tu portafolio no tenga errores. 
 
 
 ## Qué contiene tu portafolio
