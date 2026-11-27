@@ -60,6 +60,35 @@ body {
   margin-bottom: 2rem;
 }
 
+.cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.boton-enlace {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease;
+}
+
+.boton-enlace:hover {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+.enlace-repositorio {
+  color: var(--color-primario);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .boton-tema {
   background: transparent;
   border: 1px solid var(--color-borde);

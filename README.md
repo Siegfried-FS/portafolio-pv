@@ -38,8 +38,11 @@ portafolio-pv/
 
 No requieres tarjeta de crédito ni cuenta de AWS. Todo el flujo se gestiona desde GitHub.
 
-### 1. Haz un fork de este repositorio
-En la esquina superior derecha de GitHub, haz clic en el botón **Fork** para crear una copia en tu cuenta personal.
+### 1. Haz un fork del repositorio central
+Entra al repositorio oficial del evento:
+**[https://github.com/Siegfried-FS/portafolio-pv](https://github.com/Siegfried-FS/portafolio-pv)**
+
+En la esquina superior derecha de la página, haz clic en el botón **Fork** (Bifurcar) para crear una copia en tu cuenta personal de GitHub. Asegúrate de dejar marcada la opción "Copy the main branch only".
 
 ### 2. Clona tu fork a tu computadora
 ```bash
