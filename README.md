@@ -38,6 +38,11 @@ portafolio-pv/
 
 No requieres tarjeta de crédito ni cuenta de AWS. Todo el flujo se gestiona desde GitHub.
 
+> **¿Usas un asistente de IA (Kiro, Claude Code, Cursor, Copilot)?**
+> Dile a tu IA: *"Ayúdame a crear mi portafolio. Lee primero AGENTS.md y GUIA_DEL_PARTICIPANTE.md"*. La IA sabrá exactamente cómo duplicar la plantilla, ayudarte a llenar tus datos sin errores y preparar tu Pull Request.
+>
+> Para ver la guía detallada con capturas y explicaciones, consulta [GUIA_DEL_PARTICIPANTE.md](GUIA_DEL_PARTICIPANTE.md).
+
 ### 1. Haz un fork del repositorio central
 Entra al repositorio oficial del evento:
 **[https://github.com/Siegfried-FS/portafolio-pv](https://github.com/Siegfried-FS/portafolio-pv)**

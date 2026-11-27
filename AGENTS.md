@@ -1,8 +1,75 @@
-# AGENTS.md — Portafolio universitario estilo Linktree
+# AGENTS.md — Monorepo de portafolios comunitarios (AWS re:Invent Watch Party Playa Vicente)
 
-Este archivo guía a cualquier agente de código que trabaje en este repositorio. Léelo completo antes de modificar nada.
+Este archivo guía a cualquier agente de inteligencia artificial (Kiro, Claude Code, Cursor, Copilot, Antigravity, etc.) que trabaje en este repositorio con un estudiante o participante. Léelo completo antes de ejecutar cualquier acción.
 
-## 1. Propósito
+---
+
+## Protocolo obligatorio para agentes de código en el evento
+
+Cuando un estudiante te diga:
+* *"Ayúdame a crear mi portafolio"*
+* *"Quiero llenar mi portafolio"*
+* *"Cómo subo mis datos"*
+* O use los comandos `/llenar-portafolio` / `/personalizar-portafolio`
+
+**Debes seguir estrictamente este flujo de 6 pasos:**
+
+### Paso 1: Respetar la raíz y aislar el espacio de trabajo
+* **PROHIBIDO** editar la plantilla directamente en `plantilla/`, en `roberto/`, en `niels/` o en carpetas de otros participantes.
+* Pregunta al alumno su nombre y apellido o el alias que desea usar en la URL.
+* Crea su espacio de trabajo duplicando la carpeta plantilla:
+  ```bash
+  cp -r plantilla <nombre-o-alias>
+  ```
+  *(Ejemplo: `cp -r plantilla carlos-perez`)*
+
+### Paso 2: Entrevistar al estudiante y llenar su archivo de datos
+* Edita **únicamente** `<nombre-o-alias>/datos.js`.
+* Respeta el contrato de datos:
+  * Fechas en formato `AAAA-MM` (ej. `2024-08`), o `null` si sigue en curso (se mostrará como "Actualidad").
+  * URLs válidas (`https://` o `mailto:`).
+  * Sin inventar datos ficticios ("Mariana", "ejemplo.com", "tu-usuario").
+* Pídele que guarde su foto en `<nombre-o-alias>/assets/foto.jpg`.
+
+### Paso 3: Registrar al estudiante en la portada del evento
+* Abre el archivo `participantes.js` en la raíz del repositorio.
+* Agrega un nuevo elemento al arreglo `PARTICIPANTES` con la siguiente estructura:
+  ```javascript
+  {
+    id: "<nombre-o-alias>",
+    nombre: "<Nombre Completo>",
+    rol: "<Rol o Carrera>",
+    descripcion: "<Breve descripción de 1 a 2 líneas>",
+    ruta: "<nombre-o-alias>/index.html",
+    foto: "<nombre-o-alias>/assets/foto.jpg",
+    tipo: "estudiante",
+    badge: "Participante"
+  }
+  ```
+
+### Paso 4: Validar el portafolio
+* Corre el validador automático desde su carpeta:
+  ```bash
+  cd <nombre-o-alias> && node ../.kiro/validar-datos.cjs
+  ```
+* Si arroja advertencias de formato o campos vacíos, corrígelos de inmediato en su `datos.js`.
+
+### Paso 5: Probar localmente
+* Indica al alumno que abra `index.html` en la raíz de su navegador para comprobar que su tarjeta aparece en la portada y que al darle clic abre su portafolio terminado.
+
+### Paso 6: Guiar al estudiante en Git y en el Pull Request
+* Guíalo para guardar y subir sus cambios a **su propio fork**:
+  ```bash
+  git add <nombre-o-alias>/ participantes.js
+  git commit -m "feat: agrega portafolio de <nombre>"
+  git push origin main
+  ```
+* **Instrucción crucial del Pull Request:** Explícale que debe entrar a su GitHub en el navegador, hacer clic en el botón verde **"Compare & pull request"** y enviar el PR hacia el repositorio central `https://github.com/Siegfried-FS/portafolio-pv`.
+* Explícale que una vez que Roberto o Niels aprueben su PR, **AWS Amplify desplegará su sitio automáticamente en la nube** en minutos.
+
+---
+
+## 1. Propósito de la plantilla individual
 
 Plantilla de portafolio web personal para **estudiantes universitarios**, con la apariencia de una página tipo Linktree: una sola columna centrada, con foto, nombre, título y una lista de tarjetas/botones.
 
