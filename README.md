@@ -1,121 +1,101 @@
-# Portafolio universitario - AWS re:invent Watch Party @ Playa Vicente
+# Monorepo de portafolios comunitarios — AWS re:Invent Watch Party Playa Vicente 2026
 
-Plantilla de portafolio web personal con estilo tipo Linktree, pensada para estudiantes universitarios. Está hecha con HTML, CSS y JavaScript puro: **no necesita instalar nada ni conexión a internet**.
+Repositorio colaborativo para que los estudiantes y miembros de la comunidad publiquen su portafolio web personal sin costo de servidores ni necesidad de abrir cuentas individuales de nube. Todo el proyecto se despliega automáticamente en AWS Amplify mediante integración continua (CI/CD) al aprobarse los Pull Requests.
 
-Solo tienes que llenar **un archivo** (`datos.js`) y la página se arma sola.
+---
 
-## Cómo usarla (5 pasos)
+## Mentores del evento
 
-1. Abre el archivo `datos.js` con cualquier editor de texto.
-2. Reemplaza los datos de ejemplo con los tuyos (nombre, título, estudios, experiencia, certificaciones y proyectos).
-3. Guarda tu foto en la carpeta `assets/` (por ejemplo, `assets/foto.jpg`) y escribe su ruta en `persona.foto`.
-4. Abre `index.html` en tu navegador con doble clic para ver el resultado.
+* **Roberto Flores Segundo (Siegfried):** Líder fundador del AWS User Group Playa Vicente, carpintero en activo, AWS Certified Cloud Practitioner y Lead Auditor ISO 27001:2022.
+* **Niels:** Mentor y líder estudiantil en AWS Student Builder Group UNAM, organizador en AWS Student Community Day y creador de la arquitectura base de plantillas de portafolio web.
 
-## Modo Agente
+---
 
-Abre una conversación nueva con Kiro en cada caso y prueba con estos mensajes: 
-- _"Ayudame a crear mi portafolio. Lee AGENTS.md primero"_. Esto hará que Kiro lea las reglas preconfiguradas y se guiará para hacerlo desde este punto. 
-- _"Quiero llenar mi portafolio"_ o "_/llenar-portafolio_. Esto activará una _skill_ de Kiro para que el agente te entreviste y puedas llenar el repositorio.
-- _"Quiero personalizar mi portafolio"_ o "_/personalizar-portafolio_. Esto hará que Kiro te entreviste para conocer como te gustaria cambiar el estilo de tu portafolio.
-- _"Revisa mi portafolio"_ o _"/revisar-portafolio"_. Esto activará una _skill_ que comprobará que tu portafolio no tenga errores. 
+## Estructura del monorepo
 
-
-## Qué contiene tu portafolio
-
-- **Cabecera:** foto, nombre, título y ubicación.
-- **Enlaces:** botones a tus redes y contacto (LinkedIn, GitHub, correo, etc.).
-- **Sobre mí:** una descripción breve tuya.
-- **Historia académica:** tus estudios.
-- **Historia profesional:** prácticas, empleos o voluntariados.
-- **Certificaciones:** cursos y certificados.
-- **Otros proyectos:** proyectos personales o escolares.
-
-Las secciones que dejes vacías **no se muestran**, así que puedes empezar con poco y completar después.
-
-## Cómo llenar `datos.js`
-
-Cada bloque del archivo tiene comentarios que explican sus campos. Estos son los puntos clave:
-
-- Las fechas se escriben como `"AAAA-MM"`, por ejemplo `"2024-06"`.
-- Si algo sigue en curso (tus estudios o un trabajo actual), pon `fin: null` y se mostrará como **"Actualidad"**.
-- Los campos marcados como *opcional* puedes borrarlos sin problema.
-- Respeta las comillas, las comas y los corchetes: si se te pasa alguno, la página no cargará.
-- Los enlaces deben empezar con `https://` (o `mailto:` para correos).
-
-### Ejemplo
-
-```js
-const DATOS = {
-  persona: {
-    nombre: "Ana López",
-    titulo: "Estudiante de Ingeniería en Sistemas",
-    foto: "assets/foto.jpg",
-    descripcion: "Me apasiona el desarrollo web y la ciencia de datos.",
-    enlaces: [
-      { etiqueta: "GitHub", url: "https://github.com/usuario", icono: "github" }
-    ]
-  },
-  academico: [],
-  profesional: [],
-  certificaciones: [],
-  proyectos: []
-};
+```text
+portafolio-pv/
+├── index.html              <- Portada principal y directorio de participantes
+├── estilos-portada.css     <- Estilos accesibles de la portada del evento
+├── portada.js              <- Script que renderiza dinámicamente las tarjetas
+├── participantes.js        <- Listado central de participantes registrados
+├── participantes.json      <- Formato JSON auxiliar de participantes
+├── plantilla/              <- Plantilla base para duplicar (creada por Niels / UNAM)
+│   ├── index.html
+│   ├── app.js
+│   ├── datos.js            <- Archivo de configuración del portafolio individual
+│   ├── estilos.css
+│   ├── iconos.js
+│   └── assets/             <- Carpeta para tu fotografía personal
+├── roberto/                <- Portafolio personal de Roberto Flores
+├── niels/                  <- Portafolio personal de Niels
+└── tu-nombre/              <- Tu carpeta individual generada a partir de plantilla/
 ```
 
-## Iconos disponibles para los enlaces
+---
 
-`github`, `linkedin`, `correo`, `enlace`, `ubicacion`. Si escribes uno que no existe, se usará `enlace`.
+## Cómo publicar tu portafolio paso a paso
 
-## Modo claro y modo oscuro
+No requieres tarjeta de crédito ni cuenta de AWS. Todo el flujo se gestiona desde GitHub.
 
-La página usa el tema de tu dispositivo de forma automática. También puedes cambiarlo con el botón de sol/luna en la esquina superior derecha; el navegador recordará tu elección.
+### 1. Haz un fork de este repositorio
+En la esquina superior derecha de GitHub, haz clic en el botón **Fork** para crear una copia en tu cuenta personal.
 
-## Cambiar el color de acento
-
-Abre `estilos.css` y modifica la variable `--color-acento` en los dos temas (claro y oscuro):
-
-```css
-:root { --color-acento: #2f5fd0; }
-[data-tema="oscuro"] { --color-acento: #7aa2ff; }
+### 2. Clona tu fork a tu computadora
+```bash
+git clone https://github.com/<tu-usuario>/portafolio-pv.git
+cd portafolio-pv
 ```
 
-## Estructura del proyecto
-
-```
-├── index.html     # Esqueleto de la página (no hace falta editarlo)
-├── datos.js       # TU información: el único archivo que debes editar
-├── app.js         # Construye la página con tus datos
-├── iconos.js      # Iconos incluidos
-├── estilos.css    # Estilos y temas
-├── assets/        # Tu foto
-├── AGENTS.md      # Guía para agentes de código
-└── README.md      # Este archivo
+### 3. Duplica la carpeta plantilla
+Crea una carpeta con tu nombre de usuario o nombre de pila:
+```bash
+cp -r plantilla daniel
 ```
 
-## Publicar tu portafolio
+### 4. Llena tu información
+Abre `daniel/datos.js` con tu editor favorito y reemplaza la información con tus estudios, proyectos y enlaces de contacto. Coloca tu fotografía en `daniel/assets/foto.jpg`.
 
-Como es un sitio estático, puedes publicarlo gratis, por ejemplo con **GitHub Pages**:
+### 5. Regístrate en el directorio general
+Abre el archivo `participantes.js` en la raíz del proyecto y añade tu bloque al final de la lista:
 
-1. Crea un repositorio en GitHub y sube todos los archivos.
-2. Ve a **Settings → Pages**.
-3. En *Source*, elige la rama `main` y la carpeta raíz (`/`).
-4. Guarda; en unos minutos tu portafolio estará disponible en la dirección que GitHub te indique.
+```javascript
+  {
+    id: "daniel",
+    nombre: "Daniel Pérez",
+    rol: "Estudiante de Ingeniería en Sistemas",
+    descripcion: "Interesado en redes y desarrollo web.",
+    ruta: "daniel/",
+    foto: "daniel/assets/foto.jpg",
+    tipo: "estudiante",
+    badge: "Participante"
+  }
+```
 
-## Solución de problemas
+### 6. Prueba tu portafolio localmente
+Abre `index.html` de la raíz en tu navegador con doble clic. Verifica que tu tarjeta aparezca y que al hacer clic te lleve a tu portafolio personal en `daniel/index.html`.
 
-| Problema | Posible causa |
-| --- | --- |
-| La página sale en blanco | Hay un error de sintaxis en `datos.js` (falta una coma, comilla o corchete). Abre la consola del navegador (F12) para ver el mensaje. |
-| Aparece un aviso de campo faltante | Falta `persona.nombre` o `persona.titulo` en `datos.js`. |
-| No se ve mi foto | Revisa que la ruta en `persona.foto` coincida con el nombre real del archivo (incluyendo mayúsculas y extensión). Mientras tanto verás tus iniciales. |
-| Una sección no aparece | Está vacía (`[]`) o no existe en `datos.js`. |
-| Un enlace no aparece | La URL no es válida; debe comenzar con `https://`, `http://` o `mailto:`. |
+### 7. Envía tu Pull Request
+Guarda y sube tus cambios a tu fork:
+```bash
+git add .
+git commit -m "feat: agrega portafolio de Daniel Perez"
+git push origin main
+```
+Luego entra a GitHub y haz clic en **Contribute -> Open pull request**.
 
-## Notas técnicas
+---
 
-- JavaScript vanilla: sin frameworks, sin `npm`, sin compilación.
-- Funciona sin conexión y abriendo `index.html` directamente (`file://`).
-- Se ve igual en móvil y en escritorio: una sola columna centrada.
-- Accesible: navegación con teclado, contraste AA y respeto a la preferencia de movimiento reducido.
+## Despliegue en AWS Amplify
 
-Si usas un agente de código para modificar la plantilla, pídele que lea primero `AGENTS.md`.
+Una vez que Roberto o Niels revisen y acepten tu Pull Request en la rama principal (`main`), el servicio de AWS Amplify compilará y desplegará automáticamente la actualización en la nube. Tu portafolio estará visible públicamente en cuestión de minutos en la dirección oficial del evento:
+
+`https://<dominio-amplify>.amplifyapp.com/daniel/`
+
+---
+
+## Créditos y agradecimientos
+
+Este proyecto surge de la colaboración entre la comunidad regional de la cuenca del Papaloapan y el ecosistema estudiantil universitario de la Ciudad de México:
+* **AWS User Group Playa Vicente**
+* **AWS Student Builder Group UNAM**

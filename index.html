@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Portafolio</title>
-  <link rel="stylesheet" href="estilos.css">
-  <!-- Aplica el tema antes de pintar para evitar parpadeo -->
+  <title>AWS re:Invent Watch Party 2026 | Playa Vicente</title>
+  <link rel="stylesheet" href="estilos-portada.css">
   <script>
     (function () {
       try {
@@ -14,34 +13,67 @@
         var preferido = window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
         document.documentElement.setAttribute("data-tema", guardado || preferido);
       } catch (e) {
-        document.documentElement.setAttribute("data-tema", window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
+        document.documentElement.setAttribute("data-tema", "claro");
       }
     })();
   </script>
 </head>
 <body>
-  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
-
-  <div class="pagina">
-    <header class="cabecera" id="cabecera">
-      <button class="boton-tema" id="boton-tema" type="button" aria-label="Cambiar a modo oscuro"></button>
-      <div id="contenido-cabecera"></div>
+  <div class="contenedor">
+    <header class="cabecera">
+      <div>
+        <strong>AWS User Group Playa Vicente</strong>
+      </div>
+      <button class="boton-tema" id="boton-tema" type="button">Modo oscuro</button>
     </header>
 
-    <main id="contenido" class="contenido" tabindex="-1">
-      <section class="seccion-enlaces" id="seccion-enlaces" aria-label="Enlaces"></section>
-      <div id="secciones"></div>
+    <main>
+      <section class="banner">
+        <div class="banner-subtitulo-sup">AWS re:Invent Watch Party 2026</div>
+        <h1>Portal de portafolios comunitarios</h1>
+        <p>
+          Espacio colaborativo donde cada estudiante publica y despliega su portafolio web personal mediante integración continua con AWS Amplify, aprendiendo flujos de trabajo de código abierto con Git y GitHub.
+        </p>
+        <div class="banner-meta">
+          <div><strong>Fecha del evento:</strong> 3 de diciembre de 2026</div>
+          <div><strong>Comunidad anfitriona:</strong> AWS User Group Playa Vicente</div>
+          <div><strong>Alianza académica:</strong> AWS Student Builder Group UNAM</div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="seccion-titulo">Mentores y participantes</h2>
+        <p class="seccion-descripcion">
+          Selecciona cualquiera de las tarjetas para explorar el portafolio web de los mentores y de los estudiantes participantes.
+        </p>
+
+        <div class="grid-participantes" id="directorio-participantes">
+          <!-- Renderizado dinámico desde participantes.js -->
+        </div>
+      </section>
+
+      <section class="seccion-guia">
+        <h2 class="seccion-titulo">¿Cómo publicar tu portafolio aquí?</h2>
+        <p class="seccion-descripcion">
+          No necesitas cuenta de AWS ni tarjeta de crédito. Solo sigue estos pasos desde tu cuenta de GitHub:
+        </p>
+        <ol class="pasos-lista">
+          <li><strong>Haz Fork:</strong> Bifurca este repositorio hacia tu cuenta de GitHub.</li>
+          <li><strong>Copia la plantilla:</strong> Duplica la carpeta <span class="codigo-inline">plantilla/</span> y renómbrala con tu nombre o alias (ejemplo: <span class="codigo-inline">daniel/</span>).</li>
+          <li><strong>Edita tus datos:</strong> Abre <span class="codigo-inline">tu-nombre/datos.js</span> y coloca tus enlaces, estudios y descripción. Guarda tu foto en <span class="codigo-inline">tu-nombre/assets/foto.jpg</span>.</li>
+          <li><strong>Regístrate en el directorio:</strong> Abre el archivo <span class="codigo-inline">participantes.js</span> y agrega tu bloque con tu nombre, rol y ruta.</li>
+          <li><strong>Abre un Pull Request:</strong> Envía tu propuesta a la rama <span class="codigo-inline">main</span> de este repositorio.</li>
+        </ol>
+      </section>
     </main>
 
-    <footer class="pie" id="pie"></footer>
+    <footer class="pie-pagina">
+      <p>AWS re:Invent Watch Party @ Playa Vicente 2026</p>
+      <p>Organizado por Roberto Flores Segundo (Siegfried) y Niels (AWS Student Builder Group UNAM).</p>
+    </footer>
   </div>
 
-  <noscript>
-    <p class="aviso-sin-js">Esta página necesita JavaScript para mostrar el contenido.</p>
-  </noscript>
-
-  <script src="datos.js"></script>
-  <script src="iconos.js"></script>
-  <script src="app.js"></script>
+  <script src="participantes.js"></script>
+  <script src="portada.js"></script>
 </body>
 </html>
