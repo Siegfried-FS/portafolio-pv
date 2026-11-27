@@ -68,7 +68,7 @@ Abre el archivo `participantes.js` en la raíz del proyecto y añade tu bloque a
     nombre: "Daniel Pérez",
     rol: "Estudiante de Ingeniería en Sistemas",
     descripcion: "Interesado en redes y desarrollo web.",
-    ruta: "daniel/",
+    ruta: "daniel/index.html",
     foto: "daniel/assets/foto.jpg",
     tipo: "estudiante",
     badge: "Participante"

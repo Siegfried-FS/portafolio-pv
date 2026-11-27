@@ -8,7 +8,7 @@ const PARTICIPANTES = [
     nombre: "Roberto Flores (Siegfried)",
     rol: "Mentor | Líder AWS UG Playa Vicente",
     descripcion: "Carpintero y Líder Comunitario. AWS Certified Cloud Practitioner y Lead Auditor ISO 27001:2022.",
-    ruta: "roberto/",
+    ruta: "roberto/index.html",
     foto: "roberto/assets/foto.jpg",
     tipo: "mentor",
     badge: "Mentor y Organizador"
@@ -18,7 +18,7 @@ const PARTICIPANTES = [
     nombre: "Niels",
     rol: "Mentor | AWS Student Builder Group UNAM",
     descripcion: "Líder estudiantil en la UNAM y creador de la plantilla base de portafolios web para la comunidad.",
-    ruta: "niels/",
+    ruta: "niels/index.html",
     foto: "niels/assets/foto.jpg",
     tipo: "mentor",
     badge: "Mentor y Co-organizador"
