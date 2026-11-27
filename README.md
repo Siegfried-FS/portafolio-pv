@@ -48,9 +48,9 @@ cd portafolio-pv
 ```
 
 ### 3. Duplica la carpeta plantilla
-Crea una carpeta con tu nombre de usuario o nombre de pila:
+Crea una carpeta con tu nombre y apellido, o bien con tu alias o sobrenombre preferido (ejemplo: `carlos-perez` o `tu-alias`) para evitar que coincida con el de otra persona:
 ```bash
-cp -r plantilla daniel
+cp -r plantilla carlos-perez
 ```
 
 ### 4. Llena tu información
