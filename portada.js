@@ -1,7 +1,241 @@
-// portada.js — Directorio interactivo AWS re:Invent 2026 Watch & Build Party Playa Vicente
+// portada.js — Directorio interactivo + Partículas Canvas + Countdown + Mobile UX
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function () {
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* =========================================================
+     1. PARTÍCULAS INTERACTIVAS EN CANVAS (estilo awsugplayavicente)
+     ========================================================= */
+  function initParticles() {
+    const canvas = document.getElementById("particles-hero");
+    if (!canvas || prefersReduced) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const PALETTES = {
+      oscuro: ["#b052ff", "#00c2ff", "#0578ff", "#6ee750", "#ff6200", "#ff4d8b"],
+      claro:  ["#7c3aed", "#0578ff", "#0284c7", "#ea580c", "#db2777"]
+    };
+
+    const getPalette = function () {
+      const t = document.documentElement.getAttribute("data-tema") || "oscuro";
+      return PALETTES[t] || PALETTES.oscuro;
+    };
+
+    let particles = [];
+    let palette = getPalette();
+    let pointer = { x: -1000, y: -1000 };
+    let width = 0;
+    let height = 0;
+
+    function setupSize() {
+      const parent = canvas.parentElement;
+      width = parent ? parent.offsetWidth : window.innerWidth;
+      height = parent ? parent.offsetHeight : 600;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isMobile = width < 640;
+      const targetCount = isMobile ? 22 : Math.min(48, Math.max(24, Math.floor((width * height) / 18500)));
+      if (particles.length === 0 || Math.abs(particles.length - targetCount) > 8) {
+        particles = Array.from({ length: targetCount }, function () {
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.48,
+            vy: (Math.random() - 0.5) * 0.48,
+            size: Math.random() * 2.4 + 1.1,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          };
+        });
+      }
+    }
+
+    function refreshColors() {
+      palette = getPalette();
+      particles.forEach(function (p) {
+        p.color = palette[Math.floor(Math.random() * palette.length)];
+      });
+    }
+
+    const themeObs = new MutationObserver(refreshColors);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
+
+    setupSize();
+    window.addEventListener("resize", setupSize);
+
+    window.addEventListener("mousemove", function (e) {
+      const r = canvas.getBoundingClientRect();
+      pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    window.addEventListener("touchmove", function (e) {
+      if (e.touches && e.touches.length > 0) {
+        const r = canvas.getBoundingClientRect();
+        pointer = { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
+      }
+    }, { passive: true });
+    window.addEventListener("mouseout", function () { pointer = { x: -1000, y: -1000 }; });
+    window.addEventListener("touchend", function () { pointer = { x: -1000, y: -1000 }; });
+
+    function tick() {
+      ctx.clearRect(0, 0, width, height);
+      const linkDist = width < 640 ? 95 : 130;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.62;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const d = Math.hypot(dx, dy);
+          if (d < linkDist) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = p.color;
+            ctx.globalAlpha = 0.18 * (1 - d / linkDist);
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+
+        const dm = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+        if (dm < 140) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = 0.42 * (1 - dm / 140);
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+  initParticles();
+
+  /* =========================================================
+     2. MICRO-CHISPAS AL HACER CLIC EN ACCIONES CLAVE
+     ========================================================= */
+  function spawnSparks(x, y) {
+    if (prefersReduced) return;
+    const cols = ["#b052ff", "#00c2ff", "#6ee750", "#ff6200", "#ff4d8b"];
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement("span");
+      s.className = "click-spark";
+      const ang = (Math.PI * 2 * i) / 8;
+      const dist = 24 + Math.random() * 18;
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      s.style.background = cols[i % cols.length];
+      s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      s.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+      document.body.appendChild(s);
+      setTimeout(function () { s.remove(); }, 520);
+    }
+  }
+
+  /* =========================================================
+     3. CONTADOR EN VIVO HACIA 3 DIC 2026 12:30 PM CST (UTC-6)
+     ========================================================= */
+  function initCountdown() {
+    const targetMs = new Date("2026-12-03T12:30:00-06:00").getTime();
+    const endMs = new Date("2026-12-03T15:30:00-06:00").getTime();
+    const bar = document.getElementById("countdown-bar");
+    const hEl = document.getElementById("cd-hrs");
+    const mEl = document.getElementById("cd-min");
+    const sEl = document.getElementById("cd-sec");
+    if (!bar || !hEl || !mEl || !sEl) return;
+
+    function update() {
+      const now = Date.now();
+      if (now >= targetMs && now <= endMs) {
+        bar.innerHTML = '<span class="dot-live"></span><span class="cd-label" style="color:#6ee750;">¡EVENTO EN VIVO EN EL SALÓN DE JAVA · COBAEV 13!</span>';
+        return;
+      }
+      if (now > endMs) {
+        bar.innerHTML = '<span class="cd-label">EDICIÓN 2026 COMPLETADA · EXPLORA LOS PORTAFOLIOS DE LA COMUNIDAD</span>';
+        return;
+      }
+      const diff = Math.max(0, Math.floor((targetMs - now) / 1000));
+      const hrs = Math.floor(diff / 3600);
+      const mins = Math.floor((diff % 3600) / 60);
+      const secs = diff % 60;
+      hEl.textContent = String(hrs).padStart(2, "0");
+      mEl.textContent = String(mins).padStart(2, "0");
+      sEl.textContent = String(secs).padStart(2, "0");
+    }
+    update();
+    setInterval(update, 1000);
+  }
+  initCountdown();
+
+  /* =========================================================
+     4. SCROLL REVEAL SUAVE (IntersectionObserver)
+     ========================================================= */
+  const revealEls = Array.from(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window && !prefersReduced) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* =========================================================
+     5. MENÚ MÓVIL + BOTÓN FLOTANTE DE RETORNO AL BUSCADOR
+     ========================================================= */
+  const btnMenu = document.getElementById("boton-menu");
+  const drawer = document.getElementById("mobile-drawer");
+  if (btnMenu && drawer) {
+    btnMenu.addEventListener("click", function () {
+      const open = btnMenu.getAttribute("aria-expanded") === "true";
+      btnMenu.setAttribute("aria-expanded", String(!open));
+      drawer.hidden = open;
+    });
+    drawer.querySelectorAll("a").forEach(function (lnk) {
+      lnk.addEventListener("click", function () {
+        btnMenu.setAttribute("aria-expanded", "false");
+        drawer.hidden = true;
+      });
+    });
+  }
+
+  const fabTop = document.getElementById("fab-top");
+  if (fabTop) {
+    window.addEventListener("scroll", function () {
+      fabTop.hidden = window.scrollY < 560;
+    }, { passive: true });
+  }
+
+  /* =========================================================
+     6. DIRECTORIO INTERACTIVO + BUSCADOR + SPOTLIGHT CARDS
+     ========================================================= */
   const contenedor = document.getElementById("directorio-participantes");
   const buscador = document.getElementById("buscador-participantes");
   const contador = document.getElementById("contador-resultados");
@@ -28,17 +262,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function colorPorId(id) {
     let hash = 0;
-    for (let i = 0; i < id.length; i++) {
-      hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-    }
+    for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
     return PALETA_AVATAR[hash % PALETA_AVATAR.length];
   }
 
   function normalizar(txt) {
-    return String(txt || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+    return String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   let filtroActivo = "todos";
@@ -46,9 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function coincideFiltro(p) {
     if (filtroActivo === "todos") return true;
-    if (filtroActivo === "equipo") {
-      return p.tipo === "organizador" || p.tipo === "speaker" || p.tipo === "mentor";
-    }
+    if (filtroActivo === "equipo") return p.tipo === "organizador" || p.tipo === "speaker" || p.tipo === "mentor";
     return p.tipo === filtroActivo;
   }
 
@@ -58,14 +285,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const filtrados = lista.filter(function (p) {
       if (!coincideFiltro(p)) return false;
       if (!q) return true;
-      const texto = normalizar(p.nombre + " " + p.id + " " + (p.rol || "") + " " + (p.badge || ""));
-      return texto.includes(q);
+      return normalizar(p.nombre + " " + p.id + " " + (p.rol || "") + " " + (p.badge || "")).includes(q);
     });
 
-    if (contador) {
-      contador.textContent = "Mostrando " + filtrados.length + " de " + lista.length + " portafolios";
-    }
-
+    if (contador) contador.textContent = "Mostrando " + filtrados.length + " de " + lista.length + " portafolios";
     contenedor.innerHTML = "";
 
     if (filtrados.length === 0) {
@@ -80,7 +303,7 @@ document.addEventListener("DOMContentLoaded", function () {
       tarjeta.className = "tarjeta tipo-" + tipo;
 
       const avatarHtml = p.tieneFotoReal
-        ? '<img class="tarjeta-foto" src="' + p.foto + '" alt="Foto de ' + p.nombre + '" onerror="this.style.display=\'none\'">'
+        ? '<img class="tarjeta-foto" src="' + p.foto + '" alt="Foto de ' + p.nombre + '" loading="lazy">'
         : '<div class="tarjeta-avatar" style="background:' + colorPorId(p.id) + '" aria-hidden="true">' + obtenerIniciales(p.nombre) + '</div>';
 
       tarjeta.innerHTML =
@@ -94,19 +317,26 @@ document.addEventListener("DOMContentLoaded", function () {
         '<p class="tarjeta-descripcion">' + (p.descripcion || p.rol || '') + '</p>' +
         '<div class="folder-bar">' +
           '<span title="Carpeta en el repositorio">' + p.id + '/</span>' +
-          '<button class="btn-copy-folder" type="button" data-folder="' + p.id + '/">Copiar</button>' +
+          '<button class="btn-copy-folder spring-press" type="button" data-folder="' + p.id + '/">Copiar</button>' +
         '</div>' +
-        '<a class="tarjeta-enlace" href="' + p.ruta + '">Abrir portafolio →</a>';
+        '<a class="tarjeta-enlace spring-press" href="' + p.ruta + '">Abrir portafolio →</a>';
+
+      tarjeta.addEventListener("mousemove", function (e) {
+        const rect = tarjeta.getBoundingClientRect();
+        tarjeta.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        tarjeta.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      });
 
       contenedor.appendChild(tarjeta);
     });
 
     contenedor.querySelectorAll(".btn-copy-folder").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
         const val = btn.getAttribute("data-folder");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(val).catch(function () {});
         }
+        spawnSparks(e.clientX, e.clientY);
         const orig = btn.textContent;
         btn.textContent = "¡Listo!";
         setTimeout(function () { btn.textContent = orig; }, 1200);
@@ -132,19 +362,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
   renderizar();
 
-  // Selector de tema oscuro / claro
+  /* =========================================================
+     7. SELECTOR DE TEMA OSCURO / CLARO
+     ========================================================= */
   const botonTema = document.getElementById("boton-tema");
   if (botonTema) {
     const actualizarTextoBoton = function () {
       const actual = document.documentElement.getAttribute("data-tema");
-      botonTema.textContent = actual === "oscuro" ? "Modo claro" : "Modo oscuro";
+      botonTema.textContent = actual === "oscuro" ? "Claro" : "Oscuro";
     };
     actualizarTextoBoton();
-    botonTema.addEventListener("click", function () {
+    botonTema.addEventListener("click", function (e) {
       const actual = document.documentElement.getAttribute("data-tema");
       const nuevo = actual === "oscuro" ? "claro" : "oscuro";
       document.documentElement.setAttribute("data-tema", nuevo);
-      try { localStorage.setItem("tema-reinvent-pv", nuevo); } catch (e) {}
+      try { localStorage.setItem("tema-reinvent-pv", nuevo); } catch (err) {}
+      spawnSparks(e.clientX, e.clientY);
       actualizarTextoBoton();
     });
   }

@@ -2,8 +2,9 @@
 <html lang="es" data-tema="oscuro">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#05060a">
   <title>AWS re:Invent 2026 Watch &amp; Build Party | Portal de Portafolios — Playa Vicente</title>
   <meta name="description" content="Portal oficial de portafolios comunitarios de la AWS re:Invent 2026 Watch & Build Party en el Salón de Java del COBAEV Plantel 13, Playa Vicente, Veracruz.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,23 +44,36 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="btn-nav-gh" href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">GitHub</a>
-        <button class="btn-tema" id="boton-tema" type="button" aria-label="Cambiar tema visual">Modo claro</button>
+        <a class="btn-nav-gh desktop-only" href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn-tema spring-press" id="boton-tema" type="button" aria-label="Cambiar tema visual">Claro</button>
+        <button class="btn-menu spring-press" id="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
     </div>
+
+    <!-- Drawer móvil táctil -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil" hidden>
+      <a href="#directorio" class="drawer-link">Portafolios (33)</a>
+      <a href="#agenda" class="drawer-link">Agenda 12:30 PM</a>
+      <a href="#guia" class="drawer-link">Cómo subir mi portafolio</a>
+      <a href="#comunidades" class="drawer-link">Comité y Aliados</a>
+      <a href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener" class="drawer-link drawer-gh">Abrir repositorio en GitHub ↗</a>
+    </nav>
   </header>
 
   <main id="inicio">
-    <!-- HERO OFICIAL AWS RE:INVENT 2026 -->
+    <!-- HERO CON PARTÍCULAS INTERACTIVAS CANVAS -->
     <section class="hero">
+      <canvas id="particles-hero" class="particles-canvas" aria-hidden="true"></canvas>
       <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
 
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy reveal">
           <div class="hero-pill">
             <span class="dot-live" aria-hidden="true"></span>
-            ÚNICA SEDE PRESENCIAL EN MÉXICO · 3 DIC 2026 · 12:30 PM CST
+            <span>ÚNICA SEDE EN MÉXICO · 3 DIC 2026 · 12:30 PM CST</span>
           </div>
 
           <h1 class="hero-title">
@@ -69,12 +83,22 @@
 
           <p class="hero-lead">
             Portal oficial de portafolios comunitarios en el <strong>Salón de Java · COBAEV Plantel 13</strong> (Playa Vicente, Veracruz).
-            Encuentra tu carpeta ya creada, personalízala con <strong>Kiro</strong> y despliégala en vivo con <strong>GitHub + AWS Amplify</strong>.
+            Encuentra tu carpeta lista, personalízala con <strong>Kiro</strong> y despliégala con <strong>GitHub + AWS Amplify</strong>.
           </p>
 
+          <!-- Contador regresivo en vivo -->
+          <div class="countdown-bar" id="countdown-bar" aria-live="polite">
+            <span class="cd-label">INICIO EN SALÓN DE JAVA</span>
+            <div class="cd-units" id="cd-units">
+              <div class="cd-box"><strong id="cd-hrs">00</strong><span>HRS</span></div>
+              <div class="cd-box"><strong id="cd-min">00</strong><span>MIN</span></div>
+              <div class="cd-box"><strong id="cd-sec">00</strong><span>SEG</span></div>
+            </div>
+          </div>
+
           <div class="hero-cta-row">
-            <a class="btn-primary" href="#directorio">Buscar mi carpeta</a>
-            <a class="btn-secondary" href="#guia">Cómo subir mi portafolio</a>
+            <a class="btn-primary spring-press" href="#directorio">Buscar mi carpeta</a>
+            <a class="btn-secondary spring-press" href="#guia">Cómo subir archivos</a>
           </div>
 
           <div class="hero-stats">
@@ -84,21 +108,21 @@
             </div>
             <div class="stat-item">
               <strong>12:30 PM</strong>
-              <span>Horario oficial CST</span>
+              <span>Horario CST</span>
             </div>
             <div class="stat-item">
               <strong>5</strong>
-              <span>Aliados tech y ONG</span>
+              <span>Aliados tech</span>
             </div>
             <div class="stat-item">
               <strong>$0 USD</strong>
-              <span>Despliegue Amplify</span>
+              <span>AWS Amplify</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="mosaic-frame">
+        <div class="hero-visual reveal">
+          <div class="mosaic-frame float-gentle">
             <img src="assets/evento/mosaic-reinvent-2026.png" alt="Mosaico oficial AWS re:Invent 2026 Watch and Build Party Playa Vicente">
           </div>
           <div class="hero-host-chip">
@@ -116,12 +140,12 @@
     <!-- DIRECTORIO INTERACTIVO DE PORTAFOLIOS -->
     <section class="section" id="directorio">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <span class="section-kicker">DIRECTORIO EN VIVO // CARPETAS PRE-CREADAS</span>
             <h2>Portafolios de la comunidad</h2>
             <p class="section-sub">
-              Cada participante inscrito ya tiene su carpeta lista en el repositorio. Busca tu nombre, copia tu carpeta o abre tu portafolio.
+              Cada persona inscrita ya tiene su carpeta lista en el repositorio. Busca tu nombre, copia tu carpeta o abre tu portafolio.
             </p>
           </div>
           <div class="count-pill" id="contador-resultados">Mostrando 33 portafolios</div>
@@ -133,17 +157,17 @@
             <input
               type="search"
               id="buscador-participantes"
-              placeholder="Busca tu nombre o carpeta (ej. Yuliana, Fernando, joselyn-lagunas)..."
+              placeholder="Busca tu nombre o carpeta (ej. Yuliana, Fernando)..."
               autocomplete="off"
               aria-label="Buscar participante o carpeta"
             >
           </div>
 
           <div class="filter-pills" role="tablist" aria-label="Filtrar por rol">
-            <button class="filter-btn active" type="button" data-filtro="todos">Todos</button>
-            <button class="filter-btn" type="button" data-filtro="equipo">Comité y Speakers</button>
-            <button class="filter-btn" type="button" data-filtro="lider">Líderes</button>
-            <button class="filter-btn" type="button" data-filtro="participante">Participantes</button>
+            <button class="filter-btn spring-press active" type="button" data-filtro="todos">Todos</button>
+            <button class="filter-btn spring-press" type="button" data-filtro="equipo">Comité y Speakers</button>
+            <button class="filter-btn spring-press" type="button" data-filtro="lider">Líderes</button>
+            <button class="filter-btn spring-press" type="button" data-filtro="participante">Participantes</button>
           </div>
         </div>
 
@@ -156,7 +180,7 @@
     <!-- AGENDA OFICIAL ACTUALIZADA 12:30 A 15:30 -->
     <section class="section section-alt" id="agenda">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <span class="section-kicker">JUEVES 3 DE DICIEMBRE DE 2026 · NUEVO HORARIO</span>
             <h2>Agenda oficial (12:30 a 15:30 hrs CST)</h2>
@@ -165,32 +189,32 @@
         </div>
 
         <div class="agenda-grid">
-          <article class="agenda-card accent-cyan">
+          <article class="agenda-card accent-cyan reveal">
             <span class="agenda-time">12:30 – 13:00</span>
             <h3>Bienvenida y Watch Session</h3>
             <p>Check-in, gafetes, resumen en español de AWS re:Invent 2026 y mensaje del Dr. Werner Vogels.</p>
           </article>
-          <article class="agenda-card accent-blue">
+          <article class="agenda-card accent-blue reveal">
             <span class="agenda-time">13:00 – 13:20</span>
             <h3>Charla de Apertura · Quantum</h3>
             <p><strong>Joselyn "Shel" Lagunas</strong>: «¿Y si todavía no conoces todo lo que puedes lograr?» con Python y Amazon Braket.</p>
           </article>
-          <article class="agenda-card accent-purple">
+          <article class="agenda-card accent-purple reveal">
             <span class="agenda-time">13:20 – 14:10</span>
             <h3>Taller Práctico con Kiro</h3>
             <p><strong>Luis Daniel Paredes Zamudio</strong>: «Kiro, hazme un portafolio web» con Spec-Driven Development y despliegue aquí mismo.</p>
           </article>
-          <article class="agenda-card accent-orange">
+          <article class="agenda-card accent-orange reveal">
             <span class="agenda-time">14:10 – 14:30</span>
             <h3>Demo en Vivo · Minecraft en AWS</h3>
             <p><strong>Roberto Flores Segundo</strong>: «En el taller crafteamos madera; en la nube crafteamos con servicios de AWS» en EC2 y EBS.</p>
           </article>
-          <article class="agenda-card accent-green">
+          <article class="agenda-card accent-green reveal">
             <span class="agenda-time">14:30 – 15:10</span>
             <h3>Pizzas, Juego y Networking</h3>
             <p>Servidor de Minecraft activo en sala, preguntas con ponentes, becas y rutas gratuitas de certificación.</p>
           </article>
-          <article class="agenda-card accent-pink">
+          <article class="agenda-card accent-pink reveal">
             <span class="agenda-time">15:10 – 15:30</span>
             <h3>Clausura, Swag y Foto Grupal</h3>
             <p>Dinámicas, entrega de artículos oficiales de AWS re:Invent 2026 y foto oficial del COBAEV Plantel 13.</p>
@@ -202,7 +226,7 @@
     <!-- GUÍA RÁPIDA CON CARPETAS PRE-CREADAS -->
     <section class="section" id="guia">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <span class="section-kicker">SIN TARJETA NI CUENTA DE AWS · FLUJO OPEN SOURCE</span>
             <h2>¿Cómo actualizar tu portafolio en 4 pasos?</h2>
@@ -211,29 +235,29 @@
         </div>
 
         <div class="steps-grid">
-          <article class="step-card">
+          <article class="step-card reveal">
             <span class="step-num">01</span>
             <h3>Haz Fork en GitHub</h3>
             <p>Entra a <a href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">Siegfried-FS/portafolio-pv</a> y haz clic en <strong>Fork</strong> para crear tu copia personal del repositorio.</p>
           </article>
-          <article class="step-card">
+          <article class="step-card reveal">
             <span class="step-num">02</span>
             <h3>Ubica tu carpeta lista</h3>
             <p>Busca tu nombre en el directorio de arriba y abre tu carpeta (ejemplo: <code>tu-nombre-apellido/</code>). Ya incluye la plantilla funcionando.</p>
           </article>
-          <article class="step-card">
+          <article class="step-card reveal">
             <span class="step-num">03</span>
             <h3>Personaliza con Kiro</h3>
             <p>Edita <code>datos.js</code> (o reemplaza los archivos con lo que construyas en el taller con <strong>Kiro</strong>) y sube tu foto en <code>assets/foto.jpg</code>.</p>
           </article>
-          <article class="step-card">
+          <article class="step-card reveal">
             <span class="step-num">04</span>
             <h3>Abre tu Pull Request</h3>
             <p>Envía tu Pull Request hacia <code>main</code>. Al aprobarse, <strong>AWS Amplify</strong> publica tus cambios automáticamente en segundos.</p>
           </article>
         </div>
 
-        <div class="kiro-tip">
+        <div class="kiro-tip reveal">
           <span class="kiro-badge">TIP PARA KIRO / IA</span>
           <p>Dile a tu asistente en el taller: <code>"Lee AGENTS.md y ayúdame a personalizar mi carpeta &lt;mi-carpeta&gt;/ para el AWS re:Invent Watch &amp; Build Party"</code></p>
         </div>
@@ -243,7 +267,7 @@
     <!-- COMITÉ, SEDE Y COMUNIDADES ALIADAS -->
     <section class="section section-alt" id="comunidades">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <span class="section-kicker">ECOSISTEMA COLABORATIVO</span>
             <h2>Comité, sede anfitriona y aliados</h2>
@@ -252,28 +276,28 @@
         </div>
 
         <div class="committee-row">
-          <div class="comm-card">
+          <div class="comm-card reveal">
             <img src="assets/evento/logo-ug-playa-vicente.png" alt="AWS User Group Playa Vicente">
             <div>
               <span class="comm-tag">ANFITRIÓN LOCAL</span>
               <h3>AWS User Group Playa Vicente</h3>
               <p>Redes sociales, próximos eventos y grupo oficial de WhatsApp.</p>
-              <a class="comm-link" href="https://linktr.ee/awsusergroupplayavicente" target="_blank" rel="noopener">linktr.ee/awsusergroupplayavicente</a>
+              <a class="comm-link" href="https://linktr.ee/awsusergroupplayavicente" target="_blank" rel="noopener">linktr.ee/awsusergroupplayavicente ↗</a>
             </div>
           </div>
 
-          <div class="comm-card unam">
+          <div class="comm-card unam reveal">
             <img src="assets/evento/logo-sbg-unam.png" alt="AWS SBG UNAM">
             <div>
               <span class="comm-tag unam">CO-ORGANIZADOR</span>
               <h3>AWS Student Builder Group at UNAM</h3>
               <p>Comunidad estudiantil universitaria impulsando talleres y nube en México.</p>
-              <a class="comm-link" href="https://linktr.ee/aws_unam" target="_blank" rel="noopener">linktr.ee/aws_unam</a>
+              <a class="comm-link" href="https://linktr.ee/aws_unam" target="_blank" rel="noopener">linktr.ee/aws_unam ↗</a>
             </div>
           </div>
         </div>
 
-        <div class="allies-strip">
+        <div class="allies-strip reveal">
           <div class="ally-pill">
             <img src="assets/evento/logo-sudo.png" alt="Sudo">
             <div><strong>Sudo</strong><span>Comunidad aliada</span></div>
@@ -296,7 +320,7 @@
           </div>
         </div>
 
-        <div class="venue-strip">
+        <div class="venue-strip reveal">
           <strong>Sede anfitriona oficial:</strong> Colegio de Bachilleres del Estado de Veracruz (COBAEV Plantel 13) · Salón de Java · Playa Vicente, Veracruz, México.
         </div>
       </div>
@@ -310,11 +334,14 @@
         <p>Organizado por AWS User Group Playa Vicente y AWS SBG UNAM · Desplegado en AWS Amplify.</p>
       </div>
       <div class="footer-links">
-        <a href="https://builder.aws.com/connect/event/8f995832-9f96-384d-8f08-24f0fa633acb" target="_blank" rel="noopener">Evento en AWS Builder Center</a>
+        <a href="https://builder.aws.com/connect/event/8f995832-9f96-384d-8f08-24f0fa633acb" target="_blank" rel="noopener">AWS Builder Center</a>
         <a href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
+
+  <!-- Botón flotante para volver rápido al buscador en celular -->
+  <a class="fab-top spring-press" id="fab-top" href="#directorio" aria-label="Ir al buscador de portafolios" hidden>↑ Buscar</a>
 
   <script src="participantes.js"></script>
   <script src="portada.js"></script>
