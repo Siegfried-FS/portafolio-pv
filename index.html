@@ -1,80 +1,320 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="oscuro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>AWS re:Invent Watch Party 2026 | Playa Vicente</title>
+  <meta name="color-scheme" content="dark light">
+  <title>AWS re:Invent 2026 Watch &amp; Build Party | Portal de Portafolios — Playa Vicente</title>
+  <meta name="description" content="Portal oficial de portafolios comunitarios de la AWS re:Invent 2026 Watch & Build Party en el Salón de Java del COBAEV Plantel 13, Playa Vicente, Veracruz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos-portada.css">
   <script>
     (function () {
       try {
-        var guardado = localStorage.getItem("tema");
-        var preferido = window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
-        document.documentElement.setAttribute("data-tema", guardado || preferido);
+        var guardado = localStorage.getItem("tema-reinvent-pv");
+        document.documentElement.setAttribute("data-tema", guardado || "oscuro");
       } catch (e) {
-        document.documentElement.setAttribute("data-tema", "claro");
+        document.documentElement.setAttribute("data-tema", "oscuro");
       }
     })();
   </script>
 </head>
 <body>
-  <div class="contenedor">
-    <header class="cabecera">
-      <div>
-        <strong>AWS User Group Playa Vicente</strong>
-      </div>
-      <div class="cabecera-acciones">
-        <a class="boton-enlace" href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">Repositorio en GitHub</a>
-        <button class="boton-tema" id="boton-tema" type="button">Modo oscuro</button>
-      </div>
-    </header>
+  <div class="spectrum-bar" aria-hidden="true"></div>
 
-    <main>
-      <section class="banner">
-        <div class="banner-subtitulo-sup">AWS re:Invent Watch Party 2026</div>
-        <h1>Portal de portafolios comunitarios</h1>
-        <p>
-          Espacio colaborativo donde cada estudiante publica y despliega su portafolio web personal mediante integración continua con AWS Amplify, aprendiendo flujos de trabajo de código abierto con Git y GitHub.
-        </p>
-        <div class="banner-meta">
-          <div><strong>Fecha del evento:</strong> 3 de diciembre de 2026</div>
-          <div><strong>Comunidad anfitriona:</strong> AWS User Group Playa Vicente</div>
-          <div><strong>Alianza académica:</strong> AWS Student Builder Group UNAM</div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#inicio">
+        <img class="brand-emblem brand-dark" src="assets/evento/aws-rainbow-dark.png" alt="AWS re:Invent 2026">
+        <img class="brand-emblem brand-light" src="assets/evento/aws-rainbow-light.png" alt="AWS re:Invent 2026">
+        <div class="brand-copy">
+          <span class="brand-kicker">RE:INVENT 2026 · PLAYA VICENTE</span>
+          <strong>Watch &amp; Build Party</strong>
         </div>
-      </section>
+      </a>
 
-      <section>
-        <h2 class="seccion-titulo">Mentores y participantes</h2>
-        <p class="seccion-descripcion">
-          Selecciona cualquiera de las tarjetas para explorar el portafolio web de los mentores y de los estudiantes participantes.
-        </p>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#directorio">Portafolios</a>
+        <a href="#agenda">Agenda 12:30</a>
+        <a href="#guia">Cómo subir</a>
+        <a href="#comunidades">Aliados</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-nav-gh" href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn-tema" id="boton-tema" type="button" aria-label="Cambiar tema visual">Modo claro</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO OFICIAL AWS RE:INVENT 2026 -->
+    <section class="hero">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="dot-live" aria-hidden="true"></span>
+            ÚNICA SEDE PRESENCIAL EN MÉXICO · 3 DIC 2026 · 12:30 PM CST
+          </div>
+
+          <h1 class="hero-title">
+            AWS re:Invent 2026<br>
+            <span class="hero-gradient">Watch &amp; Build Party</span>
+          </h1>
+
+          <p class="hero-lead">
+            Portal oficial de portafolios comunitarios en el <strong>Salón de Java · COBAEV Plantel 13</strong> (Playa Vicente, Veracruz).
+            Encuentra tu carpeta ya creada, personalízala con <strong>Kiro</strong> y despliégala en vivo con <strong>GitHub + AWS Amplify</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="#directorio">Buscar mi carpeta</a>
+            <a class="btn-secondary" href="#guia">Cómo subir mi portafolio</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong id="stat-total">33</strong>
+              <span>Carpetas listas</span>
+            </div>
+            <div class="stat-item">
+              <strong>12:30 PM</strong>
+              <span>Horario oficial CST</span>
+            </div>
+            <div class="stat-item">
+              <strong>5</strong>
+              <span>Aliados tech y ONG</span>
+            </div>
+            <div class="stat-item">
+              <strong>$0 USD</strong>
+              <span>Despliegue Amplify</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mosaic-frame">
+            <img src="assets/evento/mosaic-reinvent-2026.png" alt="Mosaico oficial AWS re:Invent 2026 Watch and Build Party Playa Vicente">
+          </div>
+          <div class="hero-host-chip">
+            <img src="assets/evento/logo-ug-playa-vicente.png" alt="AWS UG Playa Vicente">
+            <img src="assets/evento/logo-sbg-unam.png" alt="AWS SBG UNAM">
+            <div>
+              <strong>Comité Organizador Oficial</strong>
+              <span>AWS UG Playa Vicente · AWS SBG UNAM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTORIO INTERACTIVO DE PORTAFOLIOS -->
+    <section class="section" id="directorio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">DIRECTORIO EN VIVO // CARPETAS PRE-CREADAS</span>
+            <h2>Portafolios de la comunidad</h2>
+            <p class="section-sub">
+              Cada participante inscrito ya tiene su carpeta lista en el repositorio. Busca tu nombre, copia tu carpeta o abre tu portafolio.
+            </p>
+          </div>
+          <div class="count-pill" id="contador-resultados">Mostrando 33 portafolios</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">/</span>
+            <input
+              type="search"
+              id="buscador-participantes"
+              placeholder="Busca tu nombre o carpeta (ej. Yuliana, Fernando, joselyn-lagunas)..."
+              autocomplete="off"
+              aria-label="Buscar participante o carpeta"
+            >
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Filtrar por rol">
+            <button class="filter-btn active" type="button" data-filtro="todos">Todos</button>
+            <button class="filter-btn" type="button" data-filtro="equipo">Comité y Speakers</button>
+            <button class="filter-btn" type="button" data-filtro="lider">Líderes</button>
+            <button class="filter-btn" type="button" data-filtro="participante">Participantes</button>
+          </div>
+        </div>
 
         <div class="grid-participantes" id="directorio-participantes">
-          <!-- Renderizado dinámico desde participantes.js -->
+          <!-- Renderizado dinámico desde portada.js + participantes.js -->
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="seccion-guia">
-        <h2 class="seccion-titulo">¿Cómo publicar tu portafolio aquí?</h2>
-        <p class="seccion-descripcion">
-          No necesitas cuenta de AWS ni tarjeta de crédito. Solo sigue estos pasos desde tu cuenta de GitHub:
-        </p>
-        <ol class="pasos-lista">
-          <li><strong>Haz Fork:</strong> Entra al repositorio central en <a class="enlace-repositorio" href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">github.com/Siegfried-FS/portafolio-pv</a> y haz clic en el botón <strong>Fork</strong> (arriba a la derecha).</li>
-          <li><strong>Copia la plantilla:</strong> Duplica la carpeta <span class="codigo-inline">plantilla/</span> y nómbrala con tu nombre y apellido o tu alias preferido (ejemplo: <span class="codigo-inline">carlos-perez/</span> o <span class="codigo-inline">tu-alias/</span>) para evitar que coincida con el de otra persona.</li>
-          <li><strong>Edita tus datos:</strong> Abre <span class="codigo-inline">tu-nombre/datos.js</span> y coloca tus enlaces, estudios y descripción. Guarda tu foto en <span class="codigo-inline">tu-nombre/assets/foto.jpg</span>.</li>
-          <li><strong>Regístrate en el directorio:</strong> Abre el archivo <span class="codigo-inline">participantes.js</span> y agrega tu bloque con tu nombre, rol y ruta.</li>
-          <li><strong>Abre un Pull Request:</strong> Envía tu propuesta a la rama <span class="codigo-inline">main</span> de este repositorio.</li>
-        </ol>
-      </section>
-    </main>
+    <!-- AGENDA OFICIAL ACTUALIZADA 12:30 A 15:30 -->
+    <section class="section section-alt" id="agenda">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">JUEVES 3 DE DICIEMBRE DE 2026 · NUEVO HORARIO</span>
+            <h2>Agenda oficial (12:30 a 15:30 hrs CST)</h2>
+            <p class="section-sub">Salón de Java · Colegio de Bachilleres del Estado de Veracruz (COBAEV Plantel 13) · Entrada libre.</p>
+          </div>
+        </div>
 
-    <footer class="pie-pagina">
-      <p>AWS re:Invent Watch Party @ Playa Vicente 2026</p>
-      <p>Organizado por Roberto Flores Segundo (Siegfried) y Niels (AWS Student Builder Group UNAM).</p>
-    </footer>
-  </div>
+        <div class="agenda-grid">
+          <article class="agenda-card accent-cyan">
+            <span class="agenda-time">12:30 – 13:00</span>
+            <h3>Bienvenida y Watch Session</h3>
+            <p>Check-in, gafetes, resumen en español de AWS re:Invent 2026 y mensaje del Dr. Werner Vogels.</p>
+          </article>
+          <article class="agenda-card accent-blue">
+            <span class="agenda-time">13:00 – 13:20</span>
+            <h3>Charla de Apertura · Quantum</h3>
+            <p><strong>Joselyn "Shel" Lagunas</strong>: «¿Y si todavía no conoces todo lo que puedes lograr?» con Python y Amazon Braket.</p>
+          </article>
+          <article class="agenda-card accent-purple">
+            <span class="agenda-time">13:20 – 14:10</span>
+            <h3>Taller Práctico con Kiro</h3>
+            <p><strong>Luis Daniel Paredes Zamudio</strong>: «Kiro, hazme un portafolio web» con Spec-Driven Development y despliegue aquí mismo.</p>
+          </article>
+          <article class="agenda-card accent-orange">
+            <span class="agenda-time">14:10 – 14:30</span>
+            <h3>Demo en Vivo · Minecraft en AWS</h3>
+            <p><strong>Roberto Flores Segundo</strong>: «En el taller crafteamos madera; en la nube crafteamos con servicios de AWS» en EC2 y EBS.</p>
+          </article>
+          <article class="agenda-card accent-green">
+            <span class="agenda-time">14:30 – 15:10</span>
+            <h3>Pizzas, Juego y Networking</h3>
+            <p>Servidor de Minecraft activo en sala, preguntas con ponentes, becas y rutas gratuitas de certificación.</p>
+          </article>
+          <article class="agenda-card accent-pink">
+            <span class="agenda-time">15:10 – 15:30</span>
+            <h3>Clausura, Swag y Foto Grupal</h3>
+            <p>Dinámicas, entrega de artículos oficiales de AWS re:Invent 2026 y foto oficial del COBAEV Plantel 13.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUÍA RÁPIDA CON CARPETAS PRE-CREADAS -->
+    <section class="section" id="guia">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">SIN TARJETA NI CUENTA DE AWS · FLUJO OPEN SOURCE</span>
+            <h2>¿Cómo actualizar tu portafolio en 4 pasos?</h2>
+            <p class="section-sub">Si te registraste previamente, tu carpeta ya existe arriba para evitar conflictos. Si te sumas hoy, solo duplica <code>plantilla/</code>.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Haz Fork en GitHub</h3>
+            <p>Entra a <a href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">Siegfried-FS/portafolio-pv</a> y haz clic en <strong>Fork</strong> para crear tu copia personal del repositorio.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Ubica tu carpeta lista</h3>
+            <p>Busca tu nombre en el directorio de arriba y abre tu carpeta (ejemplo: <code>tu-nombre-apellido/</code>). Ya incluye la plantilla funcionando.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Personaliza con Kiro</h3>
+            <p>Edita <code>datos.js</code> (o reemplaza los archivos con lo que construyas en el taller con <strong>Kiro</strong>) y sube tu foto en <code>assets/foto.jpg</code>.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Abre tu Pull Request</h3>
+            <p>Envía tu Pull Request hacia <code>main</code>. Al aprobarse, <strong>AWS Amplify</strong> publica tus cambios automáticamente en segundos.</p>
+          </article>
+        </div>
+
+        <div class="kiro-tip">
+          <span class="kiro-badge">TIP PARA KIRO / IA</span>
+          <p>Dile a tu asistente en el taller: <code>"Lee AGENTS.md y ayúdame a personalizar mi carpeta &lt;mi-carpeta&gt;/ para el AWS re:Invent Watch &amp; Build Party"</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMITÉ, SEDE Y COMUNIDADES ALIADAS -->
+    <section class="section section-alt" id="comunidades">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ECOSISTEMA COLABORATIVO</span>
+            <h2>Comité, sede anfitriona y aliados</h2>
+            <p class="section-sub">Uniendo comunidades tecnológicas, educación abierta y talento estudiantil en el sur de Veracruz.</p>
+          </div>
+        </div>
+
+        <div class="committee-row">
+          <div class="comm-card">
+            <img src="assets/evento/logo-ug-playa-vicente.png" alt="AWS User Group Playa Vicente">
+            <div>
+              <span class="comm-tag">ANFITRIÓN LOCAL</span>
+              <h3>AWS User Group Playa Vicente</h3>
+              <p>Redes sociales, próximos eventos y grupo oficial de WhatsApp.</p>
+              <a class="comm-link" href="https://linktr.ee/awsusergroupplayavicente" target="_blank" rel="noopener">linktr.ee/awsusergroupplayavicente</a>
+            </div>
+          </div>
+
+          <div class="comm-card unam">
+            <img src="assets/evento/logo-sbg-unam.png" alt="AWS SBG UNAM">
+            <div>
+              <span class="comm-tag unam">CO-ORGANIZADOR</span>
+              <h3>AWS Student Builder Group at UNAM</h3>
+              <p>Comunidad estudiantil universitaria impulsando talleres y nube en México.</p>
+              <a class="comm-link" href="https://linktr.ee/aws_unam" target="_blank" rel="noopener">linktr.ee/aws_unam</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="allies-strip">
+          <div class="ally-pill">
+            <img src="assets/evento/logo-sudo.png" alt="Sudo">
+            <div><strong>Sudo</strong><span>Comunidad aliada</span></div>
+          </div>
+          <div class="ally-pill">
+            <img src="assets/evento/logo-awspectrum.png" alt="AWSpectrum LATAM">
+            <div><strong>AWSpectrum LATAM</strong><span>Comunidad aliada</span></div>
+          </div>
+          <div class="ally-pill">
+            <img src="assets/evento/logo-devbarrio.png" alt="DevBarrio">
+            <div><strong>DevBarrio</strong><span>Comunidad aliada</span></div>
+          </div>
+          <div class="ally-pill">
+            <img src="assets/evento/logo-purplespace.png" alt="Purplespace Academy">
+            <div><strong>Purplespace Academy</strong><span>Comunidad aliada</span></div>
+          </div>
+          <div class="ally-pill">
+            <img src="assets/evento/logo-omegaup.png" alt="omegaUp">
+            <div><strong>omegaUp</strong><span>Iniciativa educativa aliada</span></div>
+          </div>
+        </div>
+
+        <div class="venue-strip">
+          <strong>Sede anfitriona oficial:</strong> Colegio de Bachilleres del Estado de Veracruz (COBAEV Plantel 13) · Salón de Java · Playa Vicente, Veracruz, México.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AWS re:Invent 2026 Watch &amp; Build Party · Playa Vicente</strong>
+        <p>Organizado por AWS User Group Playa Vicente y AWS SBG UNAM · Desplegado en AWS Amplify.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://builder.aws.com/connect/event/8f995832-9f96-384d-8f08-24f0fa633acb" target="_blank" rel="noopener">Evento en AWS Builder Center</a>
+        <a href="https://github.com/Siegfried-FS/portafolio-pv" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="participantes.js"></script>
   <script src="portada.js"></script>
