@@ -24,6 +24,13 @@
 </head>
 <body>
   <div class="spectrum-bar" aria-hidden="true"></div>
+  <!-- Fondo animado persistente en todo el sitio (partículas interactivas + orbes ambientales) -->
+  <canvas id="particles-bg" class="particles-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-glow hero-glow-3"></div>
+  </div>
 
   <header class="navbar">
     <div class="nav-inner">
@@ -63,14 +70,10 @@
   </header>
 
   <main id="inicio">
-    <!-- HERO CON PARTÍCULAS INTERACTIVAS CANVAS -->
+    <!-- HERO -->
     <section class="hero">
-      <canvas id="particles-hero" class="particles-canvas" aria-hidden="true"></canvas>
-      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
-
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy hero-enter">
           <div class="hero-pill">
             <span class="dot-live" aria-hidden="true"></span>
             <span>ÚNICA SEDE EN MÉXICO · 3 DIC 2026 · 12:30 PM CST</span>
@@ -115,13 +118,13 @@
               <span>Aliados tech</span>
             </div>
             <div class="stat-item">
-              <strong>$0 USD</strong>
-              <span>AWS Amplify</span>
+              <strong>1 de 47</strong>
+              <span>Sedes globales</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual reveal">
+        <div class="hero-visual hero-enter">
           <div class="mosaic-frame float-gentle">
             <img src="assets/evento/mosaic-reinvent-2026.png" alt="Mosaico oficial AWS re:Invent 2026 Watch and Build Party Playa Vicente">
           </div>

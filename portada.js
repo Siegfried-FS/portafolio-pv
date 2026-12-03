@@ -5,10 +5,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =========================================================
-     1. PARTÍCULAS INTERACTIVAS EN CANVAS (estilo awsugplayavicente)
+     1. PARTÍCULAS INTERACTIVAS EN CANVAS EN TODO EL SITIO (fixed)
      ========================================================= */
   function initParticles() {
-    const canvas = document.getElementById("particles-hero");
+    const canvas = document.getElementById("particles-bg");
     if (!canvas || prefersReduced) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -28,11 +28,11 @@ document.addEventListener("DOMContentLoaded", function () {
     let pointer = { x: -1000, y: -1000 };
     let width = 0;
     let height = 0;
+    let lastScrollY = window.scrollY || 0;
 
     function setupSize() {
-      const parent = canvas.parentElement;
-      width = parent ? parent.offsetWidth : window.innerWidth;
-      height = parent ? parent.offsetHeight : 600;
+      width = window.innerWidth;
+      height = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
@@ -41,15 +41,16 @@ document.addEventListener("DOMContentLoaded", function () {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const isMobile = width < 640;
-      const targetCount = isMobile ? 22 : Math.min(48, Math.max(24, Math.floor((width * height) / 18500)));
+      const targetCount = isMobile ? 26 : Math.min(58, Math.max(30, Math.floor((width * height) / 22000)));
       if (particles.length === 0 || Math.abs(particles.length - targetCount) > 8) {
         particles = Array.from({ length: targetCount }, function () {
           return {
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.48,
-            vy: (Math.random() - 0.5) * 0.48,
-            size: Math.random() * 2.4 + 1.1,
+            vx: (Math.random() - 0.5) * 0.46,
+            vy: (Math.random() - 0.5) * 0.46,
+            size: Math.random() * 2.4 + 1.2,
+            depth: 0.15 + Math.random() * 0.35,
             color: palette[Math.floor(Math.random() * palette.length)]
           };
         });
@@ -69,14 +70,27 @@ document.addEventListener("DOMContentLoaded", function () {
     setupSize();
     window.addEventListener("resize", setupSize);
 
+    /* Parallax suave con el scroll para que las partículas respondan al bajar por todo el sitio */
+    window.addEventListener("scroll", function () {
+      const currentY = window.scrollY || 0;
+      const deltaY = currentY - lastScrollY;
+      lastScrollY = currentY;
+      if (Math.abs(deltaY) < 250) {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y -= deltaY * p.depth * 0.18;
+          if (p.y < -10) p.y = height + 10;
+          if (p.y > height + 10) p.y = -10;
+        }
+      }
+    }, { passive: true });
+
     window.addEventListener("mousemove", function (e) {
-      const r = canvas.getBoundingClientRect();
-      pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+      pointer = { x: e.clientX, y: e.clientY };
     });
     window.addEventListener("touchmove", function (e) {
       if (e.touches && e.touches.length > 0) {
-        const r = canvas.getBoundingClientRect();
-        pointer = { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
+        pointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       }
     }, { passive: true });
     window.addEventListener("mouseout", function () { pointer = { x: -1000, y: -1000 }; });
@@ -84,19 +98,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function tick() {
       ctx.clearRect(0, 0, width, height);
-      const linkDist = width < 640 ? 95 : 130;
+      const linkDist = width < 640 ? 105 : 140;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = 0.62;
+        ctx.globalAlpha = 0.65;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -109,20 +125,20 @@ document.addEventListener("DOMContentLoaded", function () {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
             ctx.strokeStyle = p.color;
-            ctx.globalAlpha = 0.18 * (1 - d / linkDist);
-            ctx.lineWidth = 0.85;
+            ctx.globalAlpha = 0.2 * (1 - d / linkDist);
+            ctx.lineWidth = 0.9;
             ctx.stroke();
           }
         }
 
         const dm = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-        if (dm < 140) {
+        if (dm < 150) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(pointer.x, pointer.y);
           ctx.strokeStyle = p.color;
-          ctx.globalAlpha = 0.42 * (1 - dm / 140);
-          ctx.lineWidth = 1.1;
+          ctx.globalAlpha = 0.45 * (1 - dm / 150);
+          ctx.lineWidth = 1.15;
           ctx.stroke();
         }
       }
@@ -190,21 +206,43 @@ document.addEventListener("DOMContentLoaded", function () {
   initCountdown();
 
   /* =========================================================
-     4. SCROLL REVEAL SUAVE (IntersectionObserver)
+     4. SCROLL REVEAL SUAVE Y SEGURO (nunca oculta contenido en pantalla)
      ========================================================= */
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
-  if ("IntersectionObserver" in window && !prefersReduced) {
-    const io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
+  if (!prefersReduced) {
+    const pending = [];
+    revealEls.forEach(function (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.96) {
+        el.classList.add("will-reveal");
+        pending.push(el);
+      }
+    });
+
+    function checkVisible() {
+      for (let i = pending.length - 1; i >= 0; i--) {
+        const el = pending[i];
+        const r = el.getBoundingClientRect();
+        if (r.top <= window.innerHeight + 60) {
+          el.classList.add("is-visible");
+          pending.splice(i, 1);
         }
-      });
-    }, { threshold: 0.08 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+    }
+
+    if ("IntersectionObserver" in window && pending.length > 0) {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: "0px 0px 60px 0px" });
+      pending.forEach(function (el) { io.observe(el); });
+    }
+    window.addEventListener("scroll", checkVisible, { passive: true });
+    window.addEventListener("hashchange", function () { setTimeout(checkVisible, 120); });
   }
 
   /* =========================================================
@@ -361,6 +399,19 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   renderizar();
+
+  /* Si se abre un enlace directo (#agenda, #guia, #comunidades), reajustar scroll tras renderizar las 33 tarjetas */
+  if (window.location.hash) {
+    const hashTarget = document.querySelector(window.location.hash);
+    if (hashTarget) {
+      hashTarget.scrollIntoView({ behavior: "auto" });
+      document.querySelectorAll(".reveal.will-reveal").forEach(function (el) {
+        if (el.getBoundingClientRect().top <= window.innerHeight + 80) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+  }
 
   /* =========================================================
      7. SELECTOR DE TEMA OSCURO / CLARO
